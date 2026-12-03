@@ -35,7 +35,7 @@
       matchFileNames: ["apps/langsmith/metadata.yaml"],
       extractVersion: "^langsmith-(?<version>\\d+\\..+)$",
       versioning: "semver",
-      ignoreUnstable: false,
+      ignoreUnstable: true,
     },
     {
       matchFileNames: ["apps/langsmith-auth-proxy/metadata.yaml"],
