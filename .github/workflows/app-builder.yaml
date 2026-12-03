@@ -151,15 +151,16 @@ jobs:
           git clone --depth 1 --branch "$tag" "$repository" ./git-src
           mkdir -p ./src
           chart="./src/$(basename "$path")"
+          # A git chart isn't packaged with its dependencies, so vendor them before
+          # packaging, inside the source tree: a file:// dependency points at a
+          # sibling chart that is not copied out. Register any http(s) dependency
+          # repos (helm requires it); OCI (oci://) dependencies resolve directly.
+          yq -r '.dependencies[] | select(.repository // "" | test("^http")) | .name + " " + .repository' "./git-src/${path}/Chart.yaml" \
+            | while read -r name repo; do helm repo add "$name" "$repo"; done
+          helm dependency build "./git-src/${path}"
           # -L: charts may symlink files from outside their own directory, which
           # would dangle once the chart is copied out of the source tree.
           cp -rL "./git-src/${path}" "$chart"
-          # A git chart isn't packaged with its dependencies, so vendor them before
-          # packaging. Register any http(s) dependency repos (helm requires it); OCI
-          # (oci://) dependencies resolve directly.
-          yq -r '.dependencies[] | select(.repository // "" | test("^http")) | .name + " " + .repository' "$chart/Chart.yaml" \
-            | while read -r name repo; do helm repo add "$name" "$repo"; done
-          helm dependency build "$chart"
 
       - name: Apply Patches
         run: |
