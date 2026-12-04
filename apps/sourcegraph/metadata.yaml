@@ -1,0 +1,6 @@
+---
+artifactName: sourcegraph
+source:
+  helm:
+    registry: https://helm.sourcegraph.com/release
+    version: 8.2.1283
