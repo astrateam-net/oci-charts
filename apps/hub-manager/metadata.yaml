@@ -1,0 +1,6 @@
+---
+artifactName: hub-manager
+source:
+  helm:
+    registry: https://traefik.github.io/charts
+    version: 1.0.1
