@@ -1,0 +1,6 @@
+---
+artifactName: temporal
+source:
+  helm:
+    registry: https://go.temporal.io/helm-charts
+    version: 1.10.0
